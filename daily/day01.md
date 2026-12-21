@@ -82,11 +82,19 @@ Conclusion:
 I learned that an LLM can generate different responses even when the same question is asked twice.
 
 
-## 7. What is Hallucination?
+## 7. Hallucination Experiment
 
-Hallucination happens when an AI generates incorrect or made-up information but presents it confidently.
+Question:
+What is the latest official announcement about Hyderabad Metro services today?
 
-We should verify important AI-generated information using reliable sources.
+AI Response:
+The AI provided information about Hyderabad Metro services.
+
+Verified Information:
+I checked the information using the official Hyderabad Metro website.
+
+Conclusion:
+The AI response was correct in this experiment. I learned that AI-generated information should always be verified using reliable sources.
 
 ## 8. History of Language Models
 
