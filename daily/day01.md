@@ -63,8 +63,24 @@ LLMs are trained through three main stages:
 
 ## 6. Tokens and Context Window
 
-- Token: A small piece of text processed by an LLM.
-- Context Window: The amount of information an LLM can process in one interaction.
+-
+## 6. Same Question Experiment
+
+Question:
+What is Data Analytics? Explain it to a complete beginner with a simple example.
+
+First answer:
+The AI explained Data Analytics in one way.
+
+Second answer:
+The AI gave a different explanation and used different wording or examples.
+
+Difference:
+Both answers explained the same topic, but the wording, explanation and examples were different.
+
+Conclusion:
+I learned that an LLM can generate different responses even when the same question is asked twice.
+
 
 ## 7. What is Hallucination?
 
