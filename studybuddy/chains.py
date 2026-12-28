@@ -64,3 +64,15 @@ def make_quiz(topic):
     )
 
     return result.questions
+
+# Document summarization chain
+summarise_prompt = ChatPromptTemplate.from_template(
+    "Summarise the following document for a beginner "
+    "in 5 clear bullet points:\n\n{text}"
+)
+
+summarise_chain = (
+    summarise_prompt
+    | get_llm()
+    | StrOutputParser()
+)

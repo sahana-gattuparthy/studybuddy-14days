@@ -2,7 +2,8 @@
 import streamlit as st
 from langchain_core.messages import SystemMessage
 from studybuddy.chat import chat
-from studybuddy.chains import study_chain, make_flashcards
+from studybuddy.chains import study_chain, make_flashcards, summarise_chain
+from studybuddy.loaders import load_all
 
 # Page settings
 st.set_page_config(
@@ -32,7 +33,7 @@ st.sidebar.title("Study Modes")
 
 mode = st.sidebar.radio(
     "Choose a mode:",
-    ["Chat", "Explain", "Flashcards"]
+    ["Chat", "Explain", "Flashcards", "Summarise Notes"]
 )
 
 # Topic input
@@ -97,3 +98,24 @@ elif mode == "Flashcards":
                     st.write(card.answer)
         else:
             st.warning("Please enter a topic.")
+elif mode == "Summarise Notes":
+    st.subheader("Summarise My Notes")
+
+    if st.button("Summarise My Notes"):
+        with st.spinner("Loading and summarising your notes..."):
+            docs = load_all("data")
+
+            if docs:
+                text = "\n\n".join(
+                    doc.page_content for doc in docs
+                )
+
+                summary = summarise_chain.invoke({
+                    "text": text[:8000]
+                })
+
+                st.success("Summary generated successfully!")
+                st.write(summary)
+
+            else:
+                st.warning("No PDF or TXT documents found in data folder.")
