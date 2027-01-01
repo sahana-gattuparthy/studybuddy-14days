@@ -1,0 +1,173 @@
+{
+  "name": "StudyBuddy - Day 12 Introduction",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "9b148cff-caae-4dda-9395-573f0205f90e",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "url": "https://en.wikipedia.org/api/rest_v1/page/summary/Transformer_(deep_learning_architecture)",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "User-Agent",
+              "value": "StudyBuddy/1.0 (educational project)"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        208,
+        0
+      ],
+      "id": "59b0d283-11ca-451e-a5f1-1919d1f2fc76",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "b8cad563-6d5e-4544-9bcf-8b0b218eabaf",
+              "name": "title",
+              "value": "String",
+              "type": "string"
+            },
+            {
+              "id": "120f04e2-3a3c-46a3-87e6-05531c7fd2b8",
+              "name": "extract",
+              "value": "String",
+              "type": "string"
+            },
+            {
+              "id": "cc70cf53-d148-45f9-8f03-6ccab6714ee6",
+              "name": "title",
+              "value": "={{ $json.title }}",
+              "type": "string"
+            },
+            {
+              "id": "68b683bf-9a82-4d58-9980-a21a1eeed4ee",
+              "name": "extract",
+              "value": "={{ $json.extract.slice(0, 800) }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        416,
+        0
+      ],
+      "id": "512755fc-23de-4330-a47e-e9658c3db3ac",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ `You are StudyBuddy, a friendly AI study assistant.\n\nExplain the following topic in exactly 3 simple bullet points for beginners.\n\nTopic: ${$json.title}\n\nContent: ${$json.extract}\n\nKeep the explanation simple, clear and educational.` }}",
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.7,
+      "position": [
+        624,
+        0
+      ],
+      "id": "ead74f65-e50f-4b9c-89c1-4a270225d9ac",
+      "name": "Basic LLM Chain"
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-oss-120b",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        560,
+        208
+      ],
+      "id": "c4641a92-ebee-464f-8d05-d1f497f037a1",
+      "name": "Groq Chat Model",
+      "credentials": {
+        "groqApi": {
+          "id": "8n5ECk4Vv2pFYE8m",
+          "name": "Groq account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "deb6a6e5-e71a-4f5e-8d09-b83cc6f0fcef",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "0e0165372b7daca7abfb5e49b4ad1e85c8a6f356af60aee2d1dbdcbfa5b03211"
+  },
+  "id": "w03XFa5LrtROvIWD",
+  "tags": []
+}
